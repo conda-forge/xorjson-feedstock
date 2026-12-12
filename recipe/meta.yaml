@@ -10,26 +10,26 @@ source:
 
 build:
   number: 0
-  skip: true  # [py<37]
+  skip: true  # [py<311]
+  script:
+    - export PYO3_PYTHON="$PYTHON"  # [unix]
+    - set "PYO3_PYTHON=%PYTHON%"    # [win]
+    - {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
 
 requirements:
   build:
-    - python                                 # [build_platform != target_platform]
-    - cross-python_{{ target_platform }}     # [build_platform != target_platform]
     - python                              # [build_platform != target_platform]
     - cross-python_{{ target_platform }}  # [build_platform != target_platform]
-    - crossenv                            # [build_platform != target_platform]
-    - maturin >=1,<2                      # [build_platform != target_platform]
-    - {{ compiler('c') }}                 # [not win]
-    - {{ stdlib("c") }}                   # [not win]
+    - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - {{ compiler('rust') }}
-    - posix                               # [win]
     - cargo-bundle-licenses
   host:
     - python
     - pip
-    - toml
-    - maturin >=1,<2
+    - hatchling
+    - hatch-rs >=0.6.1
   run:
     - python
 
@@ -45,11 +45,11 @@ test:
 
 about:
   home: https://github.com/timkpaine/xorjson
-  license: Apache-2.0
-  license_family: Apache
+  license: MPL-2.0 AND (Apache-2.0 OR MIT)
   license_file:
     - LICENSE-APACHE
     - LICENSE-MIT
+    - LICENSE-MPL-2.0
     - THIRDPARTY.yml
   summary: xorjson, a fork of orjson, is a fast, correct JSON library for Python.
   doc_url: https://github.com/timkpaine/xorjson

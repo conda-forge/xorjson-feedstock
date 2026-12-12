@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/xorjson-feedsto
 
 Home: https://github.com/timkpaine/xorjson
 
-Package license: Apache-2.0
+Package license: MPL-2.0 AND (Apache-2.0 OR MIT)
 
 Summary: xorjson, a fork of orjson, is a fast, correct JSON library for Python.
 
