@@ -1,15 +1,15 @@
-{% set version = "3.10.5" %}
+{% set version = "4.0.0" %}
 
 package:
   name: xorjson
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/x/xorjson/xorjson-{{ version }}.tar.gz
-  sha256: f23d792ee3092d60bb9f772eacf14df5484cfb25cd8874693bde83987254c193
+  url: https://files.pythonhosted.org/packages/source/x/xorjson/xorjson-{{ version }}.tar.gz
+  sha256: 20cae683908556a0be73e2946d20b38b48e972cc1ba1c3b057eff7aa1b8135ea
 
 build:
-  number: 1
+  number: 0
   skip: true  # [py<37]
 
 requirements:
