@@ -1,4 +1,4 @@
-{% set version = "4.0.0" %}
+{% set version = "4.1.0" %}
 
 package:
   name: xorjson
@@ -6,10 +6,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/x/xorjson/xorjson-{{ version }}.tar.gz
-  sha256: 20cae683908556a0be73e2946d20b38b48e972cc1ba1c3b057eff7aa1b8135ea
+  sha256: 5f174ccf910e37b2f04a9ba58d605350c0d4bd9aece4931c0c4d55b9e07fdcd2
 
 build:
-  number: 1
+  number: 0
   skip: true  # [py<311]
   script:
     - export PYO3_PYTHON="$PYTHON"  # [unix]
